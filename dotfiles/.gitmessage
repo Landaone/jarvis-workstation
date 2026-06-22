@@ -1,0 +1,17 @@
+# Tipo: descripción breve
+
+# Tipos:
+# feat     Nueva funcionalidad
+# fix      Corrección de error
+# refactor Reestructuración sin cambiar comportamiento
+# docs     Documentación
+# test     Tests
+# chore    Mantenimiento
+# perf     Mejora de rendimiento
+
+# Ejemplo:
+# feat: add OAuth login
+
+# Descripción adicional (opcional):
+#
+#
