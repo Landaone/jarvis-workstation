@@ -2,68 +2,104 @@
 
 set -e
 
-echo "🚀 JARVIS BOOTSTRAP (SAFE MODE)"
+echo "🚀 JARVIS WORKSTATION BOOTSTRAP v2.2"
+echo "===================================="
 
 BASE_DIR="$(cd "$(dirname "$0")" && pwd)"
-DOTFILES_DIR="$HOME/tu-repo/dotfiles"  # ⚠️ ajusta esto
 
 # -----------------------------------------
-# HELPERS
+# GLOBAL PATH FIX (CRÍTICO)
 # -----------------------------------------
+export PATH="$HOME/.local/bin:$PATH"
+
+# -----------------------------------------
+# HELPER
+# -----------------------------------------
+run() {
+  local file="$1"
+  local path="$BASE_DIR/$file"
+
+  if [ -f "$path" ]; then
+    echo ""
+    echo "▶ Running $file"
+    echo "------------------------------------"
+    bash "$path"
+  else
+    echo "⚠️ Missing: $file"
+  fi
+}
+
+# -----------------------------------------
+# 1. CORE TOOLS
+# -----------------------------------------
+run "terminal.sh"
+run "git.sh"
+
+# -----------------------------------------
+# 2. JVM STACK
+# -----------------------------------------
+run "dev/sdkman.sh"
+run "dev/java.sh"
+
+# -----------------------------------------
+# 3. NODE STACK
+# -----------------------------------------
+run "dev/node.sh"
+
+# -----------------------------------------
+# 4. PYTHON STACK
+# -----------------------------------------
+run "dev/python.sh"
+
+# -----------------------------------------
+# 5. IDEs
+# -----------------------------------------
+run "dev/ide.sh"
+
+# -----------------------------------------
+# 6. DOTFILES
+# -----------------------------------------
+echo ""
+echo "🔗 Dotfiles..."
+
+DOTFILES_DIR="${DOTFILES_DIR:-$HOME/jarvis-workstation/dotfiles}"
 
 link_file() {
   SRC=$1
   DEST=$2
 
   if [ ! -f "$SRC" ]; then
-    echo "⚠️ No existe: $SRC"
+    echo "⚠️ Missing: $SRC"
     return
   fi
 
-  if [ -L "$DEST" ]; then
-    echo "✔ Link ya existe: $DEST"
-    return
-  fi
-
-  if [ -f "$DEST" ]; then
-    echo "🧹 Backup de $DEST → ${DEST}.backup"
+  if [ -e "$DEST" ] && [ ! -L "$DEST" ]; then
+    echo "🧹 Backup: $DEST"
     mv "$DEST" "${DEST}.backup"
   fi
 
-  ln -s "$SRC" "$DEST"
-  echo "🔗 Linked: $DEST → $SRC"
+  ln -sf "$SRC" "$DEST"
+  echo "✔ Linked: $DEST"
 }
-
-# -----------------------------------------
-# 1. GIT
-# -----------------------------------------
-
-echo "🔧 Ejecutando git setup..."
-bash "$BASE_DIR/git.sh"
-
-# -----------------------------------------
-# 2. TERMINAL
-# -----------------------------------------
-
-echo "⚙️ Ejecutando terminal setup..."
-bash "$BASE_DIR/terminal.sh"
-
-# -----------------------------------------
-# 3. DOTFILES
-# -----------------------------------------
-
-echo "🔗 Configurando dotfiles..."
 
 link_file "$DOTFILES_DIR/zsh/.zshrc" "$HOME/.zshrc"
 link_file "$DOTFILES_DIR/zsh/.p10k.zsh" "$HOME/.p10k.zsh"
 
 if [ -f "$DOTFILES_DIR/git/gitmessage" ]; then
   git config --global commit.template "$DOTFILES_DIR/git/gitmessage"
-  echo "✔ gitmessage configurado"
 fi
 
 # -----------------------------------------
 # FINAL
 # -----------------------------------------
+echo ""
+echo "===================================="
+echo "✅ BOOTSTRAP v2.2 COMPLETE"
+echo "===================================="
 
-echo "✅ BOOTSTRAP COMPLETADO SIN ERRORES"
+echo ""
+echo "🧠 Installed stacks:"
+echo "  - Java (SDKMAN)"
+echo "  - Node (NVM)"
+echo "  - Python (pyenv + pipx)"
+echo ""

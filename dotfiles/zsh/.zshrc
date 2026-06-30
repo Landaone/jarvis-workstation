@@ -127,3 +127,6 @@ export FZF_DEFAULT_OPTS="--height 40% --layout=reverse --border --inline-info"
 export FZF_CTRL_R_OPTS="--preview 'echo {}'"
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+
+# Created by `pipx` on 2026-06-22 23:26:12
+export PATH="$PATH:/Users/landaeta/.local/bin"
