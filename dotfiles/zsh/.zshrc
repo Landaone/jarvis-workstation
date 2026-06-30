@@ -130,3 +130,8 @@ export FZF_CTRL_R_OPTS="--preview 'echo {}'"
 
 # Created by `pipx` on 2026-06-22 23:26:12
 export PATH="$PATH:/Users/landaeta/.local/bin"
+
+# NVM
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && source "$NVM_DIR/nvm.sh"
+[ -s "$NVM_DIR/bash_completion" ] && source "$NVM_DIR/bash_completion"
